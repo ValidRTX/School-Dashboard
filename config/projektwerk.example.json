@@ -1,0 +1,26 @@
+{
+  "schule": {
+    "name": "Musterschule Beispielstadt",
+    "klasse": "Klasse 10a",
+    "untertitel": "Projekt-Dashboard"
+  },
+  "server": {
+    "port": 3000,
+    "datenordner": ""
+  },
+  "untis": {
+    "server": "",
+    "schule": "",
+    "klasse": ""
+  },
+  "abgabe": {
+    "ordner": "",
+    "freigabeName": "projektwerk-eingang"
+  },
+  "fernseher": {
+    "season": "auto",
+    "music": "aus",
+    "showcaseSeconds": 120,
+    "deadline": null
+  }
+}

@@ -1,0 +1,29 @@
+name: Idee oder Wunsch
+description: Du wünschst dir eine neue Funktion oder eine Verbesserung.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem möchtest du lösen?
+      description: Beschreibe die Situation im Unterricht.
+    validations:
+      required: true
+  - type: textarea
+    id: idee
+    attributes:
+      label: Was stellst du dir vor?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativen
+    attributes:
+      label: Alternativen
+      description: Was machst du bisher stattdessen?
+  - type: checkboxes
+    id: datenschutz
+    attributes:
+      label: Datenschutz
+      options:
+        - label: Ich habe keine personenbezogenen Daten (Schülernamen, Passwörter, IPs der Schule) angehängt.
+          required: true

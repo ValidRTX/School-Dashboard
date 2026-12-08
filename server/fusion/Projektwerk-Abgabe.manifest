@@ -1,0 +1,11 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "addin",
+  "id": "8d0f6c2e-5b1a-4f3e-9c7d-2a6b4e8f1d30",
+  "author": "Projektwerk",
+  "description": { "": "Legt das Modell nach jedem Speichern als 3MF in den Abgabeordner der Gruppe und kann es direkt an das Projekt-Dashboard schicken." },
+  "version": "2.0.0",
+  "runOnStartup": true,
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

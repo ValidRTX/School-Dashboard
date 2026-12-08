@@ -1,0 +1,32 @@
+name: Release
+
+# Ein Tag wie v1.2.3 baut die Windows-ZIP und legt ein GitHub-Release mit dem Abschnitt aus CHANGELOG.md an.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: ZIP bauen
+        run: bash scripts/release-zip.sh "${GITHUB_REF_NAME}"
+      - name: Release-Notizen aus CHANGELOG.md
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Siehe CHANGELOG.md" > notes.md
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" "release/Projektwerk-${GITHUB_REF_NAME}.zip" --title "Projektwerk ${GITHUB_REF_NAME}" --notes-file notes.md

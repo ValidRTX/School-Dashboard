@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+config/projektwerk.json
+*.db
+*.db-wal
+*.db-shm
+release/

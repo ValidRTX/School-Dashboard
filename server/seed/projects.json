@@ -1,0 +1,332 @@
+[
+  {
+    "name": "Handyhalter",
+    "beschreibung": "Ein Halter für das Smartphone auf dem Schreibtisch. Er hält das Gerät im passenden Winkel und lässt das Ladekabel angeschlossen.",
+    "milestones": [
+      {
+        "titel": "Planung",
+        "gewicht": 15,
+        "tasks": [
+          { "titel": "Anforderungen notieren", "beschreibung": "Notiere die Funktionen, Maße und Randbedingungen, die das Objekt erfüllen muss.", "punkte": 4, "bonus": false },
+          { "titel": "Handskizze mit Maßen erstellen", "beschreibung": "Skizziere das Objekt von Hand und trage alle wichtigen Maße ein.", "punkte": 6, "bonus": false },
+          { "titel": "Bauteile und Arbeitsteilung festlegen", "beschreibung": "Lege fest, welche Bauteile es gibt und wer welchen Teil modelliert.", "punkte": 5, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Grundmodell",
+        "gewicht": 30,
+        "tasks": [
+          { "titel": "Fusion-Projekt anlegen und sauber benennen", "beschreibung": "Lege ein Fusion-Projekt mit eindeutigem Namen und klarer Ordnerstruktur an.", "punkte": 3, "bonus": false },
+          { "titel": "Vollständig bestimmte Skizzen erstellen", "beschreibung": "Zeichne Skizzen, deren Geometrie vollständig durch Bemaßung und Beziehungen festgelegt ist.", "punkte": 12, "bonus": false },
+          { "titel": "Grundkörper mit Extrusion oder Drehung erzeugen", "beschreibung": "Erzeuge den Grundkörper aus den Skizzen per Extrusion oder Drehung.", "punkte": 10, "bonus": false },
+          { "titel": "Benutzerparameter für wichtige Maße anlegen", "beschreibung": "Hinterlege zentrale Maße als Benutzerparameter, damit sie leicht änderbar sind.", "punkte": 5, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Details",
+        "gewicht": 30,
+        "tasks": [
+          { "titel": "Auflage mit passendem Winkel", "beschreibung": "Modelliere eine Auflage, auf der das Handy im passenden Winkel sicher liegt.", "punkte": 8, "bonus": false },
+          { "titel": "Aussparung für Ladekabel", "beschreibung": "Plane eine Aussparung, durch die das Ladekabel sauber geführt werden kann.", "punkte": 7, "bonus": false },
+          { "titel": "Standfester Fuß", "beschreibung": "Gestalte einen breiten Fuß, damit der Halter nicht kippt.", "punkte": 7, "bonus": false },
+          { "titel": "Verstellbarer Winkel", "beschreibung": "Ergänze eine Mechanik, mit der sich der Blickwinkel verstellen lässt.", "punkte": 3, "bonus": true },
+          { "titel": "Rundungen und Fasen setzen", "beschreibung": "Glätte scharfe Kanten mit Rundungen oder Fasen an passenden Stellen.", "punkte": 4, "bonus": false },
+          { "titel": "Körper und Komponenten sinnvoll benennen", "beschreibung": "Benenne alle Körper und Komponenten im Modell eindeutig und verständlich.", "punkte": 4, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Prüfung",
+        "gewicht": 15,
+        "tasks": [
+          { "titel": "Maße und Passungen kontrollieren", "beschreibung": "Prüfe, ob alle Maße und Passungen mit den Anforderungen übereinstimmen.", "punkte": 6, "bonus": false },
+          { "titel": "Überschneidungen und Wandstärken prüfen", "beschreibung": "Kontrolliere das Modell auf Kollisionen und zu dünne Wände.", "punkte": 5, "bonus": false },
+          { "titel": "Fehler beheben und Partnerteam Feedback geben lassen", "beschreibung": "Behebe gefundene Fehler und lass das Partnerteam das Modell gegenprüfen.", "punkte": 4, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Abgabe und Präsentation",
+        "gewicht": 10,
+        "tasks": [
+          { "titel": "STL/3MF und Fusion-Datei abgeben", "beschreibung": "Exportiere den Druck als STL oder 3MF und gib zusätzlich die Fusion-Datei ab.", "punkte": 4, "bonus": false },
+          { "titel": "Rendering oder technische Zeichnung erstellen", "beschreibung": "Erstelle ein Rendering oder eine technische Zeichnung mit Bemaßung.", "punkte": 3, "bonus": false },
+          { "titel": "Kurzpräsentation von 2 Minuten vorbereiten", "beschreibung": "Bereite eine kurze Präsentation vor, die Idee, Aufbau und Ergebnis zeigt.", "punkte": 3, "bonus": false }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Box mit Deckel",
+    "beschreibung": "Eine kleine Aufbewahrungsbox mit passgenauem Deckel. Sie eignet sich für Kleinteile wie Schrauben oder Schmuck.",
+    "milestones": [
+      {
+        "titel": "Planung",
+        "gewicht": 15,
+        "tasks": [
+          { "titel": "Anforderungen notieren", "beschreibung": "Notiere die Funktionen, Maße und Randbedingungen, die das Objekt erfüllen muss.", "punkte": 4, "bonus": false },
+          { "titel": "Handskizze mit Maßen erstellen", "beschreibung": "Skizziere das Objekt von Hand und trage alle wichtigen Maße ein.", "punkte": 6, "bonus": false },
+          { "titel": "Bauteile und Arbeitsteilung festlegen", "beschreibung": "Lege fest, welche Bauteile es gibt und wer welchen Teil modelliert.", "punkte": 5, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Grundmodell",
+        "gewicht": 30,
+        "tasks": [
+          { "titel": "Fusion-Projekt anlegen und sauber benennen", "beschreibung": "Lege ein Fusion-Projekt mit eindeutigem Namen und klarer Ordnerstruktur an.", "punkte": 3, "bonus": false },
+          { "titel": "Vollständig bestimmte Skizzen erstellen", "beschreibung": "Zeichne Skizzen, deren Geometrie vollständig durch Bemaßung und Beziehungen festgelegt ist.", "punkte": 12, "bonus": false },
+          { "titel": "Grundkörper mit Extrusion oder Drehung erzeugen", "beschreibung": "Erzeuge den Grundkörper aus den Skizzen per Extrusion oder Drehung.", "punkte": 10, "bonus": false },
+          { "titel": "Benutzerparameter für wichtige Maße anlegen", "beschreibung": "Hinterlege zentrale Maße als Benutzerparameter, damit sie leicht änderbar sind.", "punkte": 5, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Details",
+        "gewicht": 30,
+        "tasks": [
+          { "titel": "Hohlkörper mit gleichmäßiger Wandstärke", "beschreibung": "Forme den Körper hohl und halte die Wandstärke überall gleich.", "punkte": 7, "bonus": false },
+          { "titel": "Deckel mit Passung und Spiel", "beschreibung": "Konstruiere den Deckel so, dass er mit passendem Spiel sitzt.", "punkte": 10, "bonus": false },
+          { "titel": "Innenfächer", "beschreibung": "Unterteile den Innenraum mit passenden Fächern.", "punkte": 5, "bonus": false },
+          { "titel": "Scharnier", "beschreibung": "Ergänze ein Scharnier, damit sich der Deckel öffnen lässt.", "punkte": 3, "bonus": true },
+          { "titel": "Rundungen und Fasen setzen", "beschreibung": "Glätte scharfe Kanten mit Rundungen oder Fasen an passenden Stellen.", "punkte": 4, "bonus": false },
+          { "titel": "Körper und Komponenten sinnvoll benennen", "beschreibung": "Benenne alle Körper und Komponenten im Modell eindeutig und verständlich.", "punkte": 4, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Prüfung",
+        "gewicht": 15,
+        "tasks": [
+          { "titel": "Maße und Passungen kontrollieren", "beschreibung": "Prüfe, ob alle Maße und Passungen mit den Anforderungen übereinstimmen.", "punkte": 6, "bonus": false },
+          { "titel": "Überschneidungen und Wandstärken prüfen", "beschreibung": "Kontrolliere das Modell auf Kollisionen und zu dünne Wände.", "punkte": 5, "bonus": false },
+          { "titel": "Fehler beheben und Partnerteam Feedback geben lassen", "beschreibung": "Behebe gefundene Fehler und lass das Partnerteam das Modell gegenprüfen.", "punkte": 4, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Abgabe und Präsentation",
+        "gewicht": 10,
+        "tasks": [
+          { "titel": "STL/3MF und Fusion-Datei abgeben", "beschreibung": "Exportiere den Druck als STL oder 3MF und gib zusätzlich die Fusion-Datei ab.", "punkte": 4, "bonus": false },
+          { "titel": "Rendering oder technische Zeichnung erstellen", "beschreibung": "Erstelle ein Rendering oder eine technische Zeichnung mit Bemaßung.", "punkte": 3, "bonus": false },
+          { "titel": "Kurzpräsentation von 2 Minuten vorbereiten", "beschreibung": "Bereite eine kurze Präsentation vor, die Idee, Aufbau und Ergebnis zeigt.", "punkte": 3, "bonus": false }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Stiftehalter mit Organizer",
+    "beschreibung": "Ein Ordnungssystem für Stifte und Kleinteile auf dem Tisch. Die Fächer werden übersichtlich beschriftet.",
+    "milestones": [
+      {
+        "titel": "Planung",
+        "gewicht": 15,
+        "tasks": [
+          { "titel": "Anforderungen notieren", "beschreibung": "Notiere die Funktionen, Maße und Randbedingungen, die das Objekt erfüllen muss.", "punkte": 4, "bonus": false },
+          { "titel": "Handskizze mit Maßen erstellen", "beschreibung": "Skizziere das Objekt von Hand und trage alle wichtigen Maße ein.", "punkte": 6, "bonus": false },
+          { "titel": "Bauteile und Arbeitsteilung festlegen", "beschreibung": "Lege fest, welche Bauteile es gibt und wer welchen Teil modelliert.", "punkte": 5, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Grundmodell",
+        "gewicht": 30,
+        "tasks": [
+          { "titel": "Fusion-Projekt anlegen und sauber benennen", "beschreibung": "Lege ein Fusion-Projekt mit eindeutigem Namen und klarer Ordnerstruktur an.", "punkte": 3, "bonus": false },
+          { "titel": "Vollständig bestimmte Skizzen erstellen", "beschreibung": "Zeichne Skizzen, deren Geometrie vollständig durch Bemaßung und Beziehungen festgelegt ist.", "punkte": 12, "bonus": false },
+          { "titel": "Grundkörper mit Extrusion oder Drehung erzeugen", "beschreibung": "Erzeuge den Grundkörper aus den Skizzen per Extrusion oder Drehung.", "punkte": 10, "bonus": false },
+          { "titel": "Benutzerparameter für wichtige Maße anlegen", "beschreibung": "Hinterlege zentrale Maße als Benutzerparameter, damit sie leicht änderbar sind.", "punkte": 5, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Details",
+        "gewicht": 30,
+        "tasks": [
+          { "titel": "Stiftöffnungen als Muster", "beschreibung": "Platziere die Stiftöffnungen in einem regelmäßigen Muster.", "punkte": 8, "bonus": false },
+          { "titel": "Fächer für Kleinteile", "beschreibung": "Baue Fächer ein, in denen Kleinteile sicher Platz finden.", "punkte": 7, "bonus": false },
+          { "titel": "Beschriftung", "beschreibung": "Füge eine Fläche oder Vertiefung zur Beschriftung der Fächer ein.", "punkte": 7, "bonus": false },
+          { "titel": "Stapelbare Module", "beschreibung": "Gestalte die Module so, dass mehrere ineinander stapelbar sind.", "punkte": 3, "bonus": true },
+          { "titel": "Rundungen und Fasen setzen", "beschreibung": "Glätte scharfe Kanten mit Rundungen oder Fasen an passenden Stellen.", "punkte": 4, "bonus": false },
+          { "titel": "Körper und Komponenten sinnvoll benennen", "beschreibung": "Benenne alle Körper und Komponenten im Modell eindeutig und verständlich.", "punkte": 4, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Prüfung",
+        "gewicht": 15,
+        "tasks": [
+          { "titel": "Maße und Passungen kontrollieren", "beschreibung": "Prüfe, ob alle Maße und Passungen mit den Anforderungen übereinstimmen.", "punkte": 6, "bonus": false },
+          { "titel": "Überschneidungen und Wandstärken prüfen", "beschreibung": "Kontrolliere das Modell auf Kollisionen und zu dünne Wände.", "punkte": 5, "bonus": false },
+          { "titel": "Fehler beheben und Partnerteam Feedback geben lassen", "beschreibung": "Behebe gefundene Fehler und lass das Partnerteam das Modell gegenprüfen.", "punkte": 4, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Abgabe und Präsentation",
+        "gewicht": 10,
+        "tasks": [
+          { "titel": "STL/3MF und Fusion-Datei abgeben", "beschreibung": "Exportiere den Druck als STL oder 3MF und gib zusätzlich die Fusion-Datei ab.", "punkte": 4, "bonus": false },
+          { "titel": "Rendering oder technische Zeichnung erstellen", "beschreibung": "Erstelle ein Rendering oder eine technische Zeichnung mit Bemaßung.", "punkte": 3, "bonus": false },
+          { "titel": "Kurzpräsentation von 2 Minuten vorbereiten", "beschreibung": "Bereite eine kurze Präsentation vor, die Idee, Aufbau und Ergebnis zeigt.", "punkte": 3, "bonus": false }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Raspberry-Pi-Gehäuse",
+    "beschreibung": "Ein Schutzgehäuse für einen Raspberry Pi mit passenden Öffnungen. Es sorgt für Belüftung und sicheren Halt des Boards.",
+    "milestones": [
+      {
+        "titel": "Planung",
+        "gewicht": 15,
+        "tasks": [
+          { "titel": "Anforderungen notieren", "beschreibung": "Notiere die Funktionen, Maße und Randbedingungen, die das Objekt erfüllen muss.", "punkte": 4, "bonus": false },
+          { "titel": "Handskizze mit Maßen erstellen", "beschreibung": "Skizziere das Objekt von Hand und trage alle wichtigen Maße ein.", "punkte": 6, "bonus": false },
+          { "titel": "Bauteile und Arbeitsteilung festlegen", "beschreibung": "Lege fest, welche Bauteile es gibt und wer welchen Teil modelliert.", "punkte": 5, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Grundmodell",
+        "gewicht": 30,
+        "tasks": [
+          { "titel": "Fusion-Projekt anlegen und sauber benennen", "beschreibung": "Lege ein Fusion-Projekt mit eindeutigem Namen und klarer Ordnerstruktur an.", "punkte": 3, "bonus": false },
+          { "titel": "Vollständig bestimmte Skizzen erstellen", "beschreibung": "Zeichne Skizzen, deren Geometrie vollständig durch Bemaßung und Beziehungen festgelegt ist.", "punkte": 12, "bonus": false },
+          { "titel": "Grundkörper mit Extrusion oder Drehung erzeugen", "beschreibung": "Erzeuge den Grundkörper aus den Skizzen per Extrusion oder Drehung.", "punkte": 10, "bonus": false },
+          { "titel": "Benutzerparameter für wichtige Maße anlegen", "beschreibung": "Hinterlege zentrale Maße als Benutzerparameter, damit sie leicht änderbar sind.", "punkte": 5, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Details",
+        "gewicht": 30,
+        "tasks": [
+          { "titel": "Bohrungen nach Datenblatt", "beschreibung": "Setze die Befestigungsbohrungen exakt nach dem Datenblatt des Boards.", "punkte": 8, "bonus": false },
+          { "titel": "Aussparungen für Anschlüsse", "beschreibung": "Schneide Öffnungen für alle benötigten Anschlüsse passend aus.", "punkte": 9, "bonus": false },
+          { "titel": "Lüftungsschlitze", "beschreibung": "Füge Lüftungsschlitze ein, damit die Wärme abgeführt wird.", "punkte": 5, "bonus": false },
+          { "titel": "Schnappverschluss", "beschreibung": "Ergänze einen Schnappverschluss, der das Gehäuse ohne Schrauben schließt.", "punkte": 3, "bonus": true },
+          { "titel": "Rundungen und Fasen setzen", "beschreibung": "Glätte scharfe Kanten mit Rundungen oder Fasen an passenden Stellen.", "punkte": 4, "bonus": false },
+          { "titel": "Körper und Komponenten sinnvoll benennen", "beschreibung": "Benenne alle Körper und Komponenten im Modell eindeutig und verständlich.", "punkte": 4, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Prüfung",
+        "gewicht": 15,
+        "tasks": [
+          { "titel": "Maße und Passungen kontrollieren", "beschreibung": "Prüfe, ob alle Maße und Passungen mit den Anforderungen übereinstimmen.", "punkte": 6, "bonus": false },
+          { "titel": "Überschneidungen und Wandstärken prüfen", "beschreibung": "Kontrolliere das Modell auf Kollisionen und zu dünne Wände.", "punkte": 5, "bonus": false },
+          { "titel": "Fehler beheben und Partnerteam Feedback geben lassen", "beschreibung": "Behebe gefundene Fehler und lass das Partnerteam das Modell gegenprüfen.", "punkte": 4, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Abgabe und Präsentation",
+        "gewicht": 10,
+        "tasks": [
+          { "titel": "STL/3MF und Fusion-Datei abgeben", "beschreibung": "Exportiere den Druck als STL oder 3MF und gib zusätzlich die Fusion-Datei ab.", "punkte": 4, "bonus": false },
+          { "titel": "Rendering oder technische Zeichnung erstellen", "beschreibung": "Erstelle ein Rendering oder eine technische Zeichnung mit Bemaßung.", "punkte": 3, "bonus": false },
+          { "titel": "Kurzpräsentation von 2 Minuten vorbereiten", "beschreibung": "Bereite eine kurze Präsentation vor, die Idee, Aufbau und Ergebnis zeigt.", "punkte": 3, "bonus": false }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Kabelmanager",
+    "beschreibung": "Eine Halterung, die Kabel am Tisch ordnet und festhält. Sie wird mit einer Klemme an der Tischkante befestigt.",
+    "milestones": [
+      {
+        "titel": "Planung",
+        "gewicht": 15,
+        "tasks": [
+          { "titel": "Anforderungen notieren", "beschreibung": "Notiere die Funktionen, Maße und Randbedingungen, die das Objekt erfüllen muss.", "punkte": 4, "bonus": false },
+          { "titel": "Handskizze mit Maßen erstellen", "beschreibung": "Skizziere das Objekt von Hand und trage alle wichtigen Maße ein.", "punkte": 6, "bonus": false },
+          { "titel": "Bauteile und Arbeitsteilung festlegen", "beschreibung": "Lege fest, welche Bauteile es gibt und wer welchen Teil modelliert.", "punkte": 5, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Grundmodell",
+        "gewicht": 30,
+        "tasks": [
+          { "titel": "Fusion-Projekt anlegen und sauber benennen", "beschreibung": "Lege ein Fusion-Projekt mit eindeutigem Namen und klarer Ordnerstruktur an.", "punkte": 3, "bonus": false },
+          { "titel": "Vollständig bestimmte Skizzen erstellen", "beschreibung": "Zeichne Skizzen, deren Geometrie vollständig durch Bemaßung und Beziehungen festgelegt ist.", "punkte": 12, "bonus": false },
+          { "titel": "Grundkörper mit Extrusion oder Drehung erzeugen", "beschreibung": "Erzeuge den Grundkörper aus den Skizzen per Extrusion oder Drehung.", "punkte": 10, "bonus": false },
+          { "titel": "Benutzerparameter für wichtige Maße anlegen", "beschreibung": "Hinterlege zentrale Maße als Benutzerparameter, damit sie leicht änderbar sind.", "punkte": 5, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Details",
+        "gewicht": 30,
+        "tasks": [
+          { "titel": "Kabelführungen für mehrere Durchmesser", "beschreibung": "Gestalte Führungen, die unterschiedlich dicke Kabel aufnehmen.", "punkte": 9, "bonus": false },
+          { "titel": "Tischklemme", "beschreibung": "Konstruiere eine Klemme, mit der der Halter an der Tischplatte befestigt wird.", "punkte": 8, "bonus": false },
+          { "titel": "Einführschlitze", "beschreibung": "Plane Schlitze, durch die Kabel einfach eingelegt werden können.", "punkte": 5, "bonus": false },
+          { "titel": "Parametrische Anzahl der Führungen", "beschreibung": "Steuere die Anzahl der Führungen über einen Benutzerparameter.", "punkte": 3, "bonus": true },
+          { "titel": "Rundungen und Fasen setzen", "beschreibung": "Glätte scharfe Kanten mit Rundungen oder Fasen an passenden Stellen.", "punkte": 4, "bonus": false },
+          { "titel": "Körper und Komponenten sinnvoll benennen", "beschreibung": "Benenne alle Körper und Komponenten im Modell eindeutig und verständlich.", "punkte": 4, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Prüfung",
+        "gewicht": 15,
+        "tasks": [
+          { "titel": "Maße und Passungen kontrollieren", "beschreibung": "Prüfe, ob alle Maße und Passungen mit den Anforderungen übereinstimmen.", "punkte": 6, "bonus": false },
+          { "titel": "Überschneidungen und Wandstärken prüfen", "beschreibung": "Kontrolliere das Modell auf Kollisionen und zu dünne Wände.", "punkte": 5, "bonus": false },
+          { "titel": "Fehler beheben und Partnerteam Feedback geben lassen", "beschreibung": "Behebe gefundene Fehler und lass das Partnerteam das Modell gegenprüfen.", "punkte": 4, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Abgabe und Präsentation",
+        "gewicht": 10,
+        "tasks": [
+          { "titel": "STL/3MF und Fusion-Datei abgeben", "beschreibung": "Exportiere den Druck als STL oder 3MF und gib zusätzlich die Fusion-Datei ab.", "punkte": 4, "bonus": false },
+          { "titel": "Rendering oder technische Zeichnung erstellen", "beschreibung": "Erstelle ein Rendering oder eine technische Zeichnung mit Bemaßung.", "punkte": 3, "bonus": false },
+          { "titel": "Kurzpräsentation von 2 Minuten vorbereiten", "beschreibung": "Bereite eine kurze Präsentation vor, die Idee, Aufbau und Ergebnis zeigt.", "punkte": 3, "bonus": false }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Kopfhörerhalter",
+    "beschreibung": "Ein Ständer für Kopfhörer, der an der Tischkante befestigt wird. Verstärkungsrippen sorgen für Stabilität.",
+    "milestones": [
+      {
+        "titel": "Planung",
+        "gewicht": 15,
+        "tasks": [
+          { "titel": "Anforderungen notieren", "beschreibung": "Notiere die Funktionen, Maße und Randbedingungen, die das Objekt erfüllen muss.", "punkte": 4, "bonus": false },
+          { "titel": "Handskizze mit Maßen erstellen", "beschreibung": "Skizziere das Objekt von Hand und trage alle wichtigen Maße ein.", "punkte": 6, "bonus": false },
+          { "titel": "Bauteile und Arbeitsteilung festlegen", "beschreibung": "Lege fest, welche Bauteile es gibt und wer welchen Teil modelliert.", "punkte": 5, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Grundmodell",
+        "gewicht": 30,
+        "tasks": [
+          { "titel": "Fusion-Projekt anlegen und sauber benennen", "beschreibung": "Lege ein Fusion-Projekt mit eindeutigem Namen und klarer Ordnerstruktur an.", "punkte": 3, "bonus": false },
+          { "titel": "Vollständig bestimmte Skizzen erstellen", "beschreibung": "Zeichne Skizzen, deren Geometrie vollständig durch Bemaßung und Beziehungen festgelegt ist.", "punkte": 12, "bonus": false },
+          { "titel": "Grundkörper mit Extrusion oder Drehung erzeugen", "beschreibung": "Erzeuge den Grundkörper aus den Skizzen per Extrusion oder Drehung.", "punkte": 10, "bonus": false },
+          { "titel": "Benutzerparameter für wichtige Maße anlegen", "beschreibung": "Hinterlege zentrale Maße als Benutzerparameter, damit sie leicht änderbar sind.", "punkte": 5, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Details",
+        "gewicht": 30,
+        "tasks": [
+          { "titel": "Auflagebogen", "beschreibung": "Modelliere einen Bogen, auf dem der Kopfhörer bequem aufliegt.", "punkte": 8, "bonus": false },
+          { "titel": "Befestigung an der Tischkante", "beschreibung": "Entwirf eine Befestigung, die sicher an der Tischkante hält.", "punkte": 9, "bonus": false },
+          { "titel": "Verstärkungsrippen", "beschreibung": "Setze Rippen ein, die den Bogen gegen Biegung stabilisieren.", "punkte": 5, "bonus": false },
+          { "titel": "Kabelaufwicklung", "beschreibung": "Ergänze eine Vorrichtung, an der das Kopfhörerkabel aufgewickelt werden kann.", "punkte": 3, "bonus": true },
+          { "titel": "Rundungen und Fasen setzen", "beschreibung": "Glätte scharfe Kanten mit Rundungen oder Fasen an passenden Stellen.", "punkte": 4, "bonus": false },
+          { "titel": "Körper und Komponenten sinnvoll benennen", "beschreibung": "Benenne alle Körper und Komponenten im Modell eindeutig und verständlich.", "punkte": 4, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Prüfung",
+        "gewicht": 15,
+        "tasks": [
+          { "titel": "Maße und Passungen kontrollieren", "beschreibung": "Prüfe, ob alle Maße und Passungen mit den Anforderungen übereinstimmen.", "punkte": 6, "bonus": false },
+          { "titel": "Überschneidungen und Wandstärken prüfen", "beschreibung": "Kontrolliere das Modell auf Kollisionen und zu dünne Wände.", "punkte": 5, "bonus": false },
+          { "titel": "Fehler beheben und Partnerteam Feedback geben lassen", "beschreibung": "Behebe gefundene Fehler und lass das Partnerteam das Modell gegenprüfen.", "punkte": 4, "bonus": false }
+        ]
+      },
+      {
+        "titel": "Abgabe und Präsentation",
+        "gewicht": 10,
+        "tasks": [
+          { "titel": "STL/3MF und Fusion-Datei abgeben", "beschreibung": "Exportiere den Druck als STL oder 3MF und gib zusätzlich die Fusion-Datei ab.", "punkte": 4, "bonus": false },
+          { "titel": "Rendering oder technische Zeichnung erstellen", "beschreibung": "Erstelle ein Rendering oder eine technische Zeichnung mit Bemaßung.", "punkte": 3, "bonus": false },
+          { "titel": "Kurzpräsentation von 2 Minuten vorbereiten", "beschreibung": "Bereite eine kurze Präsentation vor, die Idee, Aufbau und Ergebnis zeigt.", "punkte": 3, "bonus": false }
+        ]
+      }
+    ]
+  }
+]

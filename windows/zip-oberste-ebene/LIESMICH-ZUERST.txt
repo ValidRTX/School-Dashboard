@@ -1,0 +1,189 @@
+PROJEKTWERK  -  Version 1.0.0
+=============================
+
+Diese Anleitung erklaert, was in diesem Ordner liegt, wie der Server-PC einmal
+eingerichtet wird und wie Schueler und Lehrkraefte das Dashboard erreichen.
+
+
+ZIP-AUFBAU
+----------
+
+Oberste Ebene des Release-ZIP: die .cmd-Dateien und diese Anleitung.
+  programm\  das Dashboard (bei Updates austauschen)
+  daten\     wird beim ersten Start angelegt (nie loeschen)
+
+KONFIGURATION (optional)
+------------------------
+
+Schulname, Klasse, Untertitel, Port, Abgabeordner und Vorgaben fuer den
+Fernseher stehen in programm\config\projektwerk.json. Die Datei gibt es
+noch nicht: programm\config\projektwerk.example.json kopieren, in
+projektwerk.json umbenennen und anpassen. Die Werte sind Vorgaben fuer den
+ERSTEN Start. Danach aendert man alles in der Verwaltung (/lehrer).
+Port und Datenordner werden bei jedem Start gelesen.
+Beschreibung aller Schluessel: README.md im Projekt-Repository.
+
+
+1. WAS IST WAS
+--------------
+
+  LIESMICH-ZUERST.txt ......................... diese Anleitung
+  1 - Einrichten (einmalig).cmd ............... richtet alles ein (Doppelklick)
+  2 - Status und Adressen anzeigen.cmd ........ laeuft der Server? Welche Adresse?
+  3 - Dashboard von Hand starten (...).cmd .... nur zum Ausprobieren ohne Autostart
+  4 - Fernseher-Vollbild starten.cmd .......... oeffnet das Vollbild wieder
+  Autostart entfernen.cmd ..................... macht die Einrichtung rueckgaengig
+  programm\ ................................... das Dashboard selbst (bei Updates austauschen)
+  programm\windows\ ........................... die Skripte hinter den .cmd-Dateien
+  programm\docs\ ............................. ausfuehrliche Anleitungen (Autostart, Netzwerk, Fusion)
+  programm\config\projektwerk.json ............ Schulname, Klasse, Port usw. (siehe unten)
+  daten\ ...................................... entsteht beim ersten Start: Datenbank,
+                                                Abgaben, Sicherungen, Logdatei.
+                                                NIE loeschen, bei Updates behalten!
+
+  Wichtige Unterordner von daten\:
+    projektwerk.db ........ Datenbank (Schueler, Gruppen, Fortschritt)
+    abgaben\ ....... hochgeladene 3D-Dateien je Gruppe
+    eingang\ ....... ueberwachter Abgabe-Ordner ("Gruppe 01", "Gruppe 02", ...)
+    backups\ ....... automatische taegliche Sicherung (die letzten 14)
+    archiv\ ........ abgeschlossene Projekte
+    logs\server.log  was der Server meldet (bei Problemen hier nachsehen)
+
+
+2. EINMAL EINRICHTEN (ca. 10 Minuten)
+-------------------------------------
+
+Voraussetzungen:
+  - Server-PC mit Windows Server 2022, am Schulnetz (LAN-Kabel), Internet fuer
+    die Einrichtung (Node.js und Pakete werden geladen).
+  - Ein Windows-Konto mit Administratorrechten zum Einrichten.
+  - Google Chrome installiert (sonst wird Edge benutzt).
+  - Empfohlen: ein eigenes Windows-Konto fuer den Fernseher OHNE
+    Administratorrechte, z. B. "fernseher" (Computerverwaltung > Lokale
+    Benutzer). Dieses Konto meldet sich spaeter automatisch an.
+  - Empfohlen: "Autologon64.exe" von Microsoft (Sysinternals, kostenlos:
+    https://learn.microsoft.com/sysinternals/downloads/autologon) in den
+    Ordner programm\windows\ legen. Dann wird das Passwort fuer die
+    automatische Anmeldung verschluesselt gespeichert.
+
+Schritte:
+  1. Diesen ganzen Ordner z. B. nach C:\Projektwerk kopieren
+     (nicht auf dem Desktop oder in "Downloads" lassen).
+  2. Doppelklick auf "1 - Einrichten (einmalig).cmd" und die
+     Administrator-Abfrage mit "Ja" bestaetigen.
+  3. Das Skript fragt:
+       - Benutzerkonto fuer den Fernseher (Enter = aktuelles Konto,
+         besser: das Fernseher-Konto eintippen)
+       - das Passwort dieses Kontos (wird nicht im Ordner gespeichert)
+  4. Am Ende zeigt es die Adressen an, z. B. http://192.168.1.20:3000/tv
+     Diese Adresse aufschreiben.
+  5. PC neu starten. Nach etwa einer Minute erscheint das Dashboard von
+     selbst im Vollbild auf dem Fernseher. Niemand muss sich anmelden.
+
+Was die Einrichtung genau tut:
+  - Server startet beim Einschalten als geplante Aufgabe "Projektwerk"
+    (auch ohne Anmeldung, startet bei einem Absturz neu).
+  - Automatische Windows-Anmeldung des Fernseher-Kontos.
+  - Chrome oeffnet danach http://localhost:3000/tv im Vollbild (Kiosk).
+  - Firewall: Port 3000 (Dashboard) und Ping werden erlaubt.
+  - Energiesparen aus, Bildschirm bleibt an, Server-Manager startet nicht
+    mehr bei der Anmeldung.
+
+Tipp BIOS: "Restore on AC Power Loss" bzw. "After Power Failure" auf
+"Power On" stellen. Dann startet der PC sogar, wenn nur die Steckdosenleiste
+eingeschaltet wird.
+
+Vollbild verlassen (Kiosk) - eine dieser Moeglichkeiten:
+  - Taste Esc druecken.
+  - Maus bewegen, dann oben rechts auf "Vollbild beenden" klicken.
+    (Knopf und Esc gibt es nur am Server-PC selbst, nicht auf anderen PCs.)
+  - Alt+F4.
+  - Notfall: Strg+Alt+Entf > Task-Manager > Google Chrome beenden.
+Wieder oeffnen: Doppelklick auf "Fernseher-Vollbild starten" auf dem
+Desktop (oder "4 - Fernseher-Vollbild starten.cmd" in diesem Ordner).
+
+
+3. ERSTE SCHRITTE IM DASHBOARD
+------------------------------
+
+  1. Auf dem Server-PC oder einem anderen PC im Schulnetz
+     http://<Adresse>:3000/lehrer oeffnen und ein Lehrer-Passwort festlegen.
+  2. "Komplette Umgebung testen" klicken: Es entstehen 15 Testgruppen,
+     neun davon mit echten 3MF-Modellen. Seite kurz offen lassen, dann
+     entstehen die Vorschaubilder.
+  3. Fernseher ansehen: Liste laeuft, nach kurzer Zeit faehrt ein Modell
+     auf den Drehteller in die Mitte.
+  4. Danach "Testdaten loeschen" klicken (entfernt Testgruppen und deren
+     Dateien, echte Daten bleiben).
+  5. Echte Schueler anlegen (nur Vornamen), Gruppen bilden, Projekte
+     zuweisen. Jede Gruppe hat eine Abgabe-PIN.
+
+Die drei Seiten:
+  http://<Adresse>:3000/tv      Fernseher (oeffentlich, ohne PINs und Noten)
+  http://<Adresse>:3000/lehrer  Verwaltung (mit Passwort)
+  http://<Adresse>:3000/upload  Schueler: Fortschritt abhaken, Dateien abgeben
+
+
+4. WIE ERREICHEN DIE SCHUELER DEN MINI-PC?
+------------------------------------------
+
+Im Schulnetz reicht ein Browser:
+  http://<Adresse>:3000/upload   (Adresse aus "2 - Status und Adressen anzeigen")
+Am besten als Lesezeichen auf den Schueler-PCs speichern.
+
+Damit die Adresse gleich bleibt:
+  Die Schul-IT bittet man um eine feste IP-Adresse (DHCP-Reservierung) fuer
+  den Server-PC. Sonst kann sich die Adresse nach einem Neustart aendern.
+  Oft geht auch der Rechnername: http://<RECHNERNAME>:3000/upload
+  (Rechnername steht in den Systemeinstellungen).
+
+Wenn ein Schueler-PC oder Mac die Seite nicht erreicht, der Reihe nach pruefen:
+  a) Laeuft der Server? "2 - Status und Adressen anzeigen" auf dem Server-PC.
+  b) Ping vom anderen Rechner: Mac Terminal "ping <Adresse>",
+     Windows "ping <Adresse>". Die Einrichtung erlaubt Ping in der Firewall.
+  c) Port testen: Mac Terminal "nc -vz <Adresse> 3000".
+  d) Klappt Ping nicht, liegen die Rechner vermutlich in getrennten
+     Schulnetzen (z. B. WLAN gegen LAN, Schueler- gegen Lehrernetz).
+     Das kann nur die Schul-IT freigeben. Bitte nennen:
+     "Zugriff auf <Adresse>, TCP-Port 3000, aus dem Schuelernetz erlauben."
+     Dafuer muss nichts am Dashboard geaendert werden.
+
+
+5. ZUGRIFF VON ZU HAUSE (anderes Netz)
+--------------------------------------
+
+Nur mit Erlaubnis der Schul-IT bzw. Schulleitung, weil damit Daten aus dem
+Schulnetz nach aussen erreichbar werden.
+  - Empfohlen: Tailscale (kostenlos fuer kleine Nutzung) auf dem Server-PC und
+    den eigenen Geraeten installieren, mit demselben Konto anmelden, dann
+    http://<Tailscale-Adresse 100.x.x.x>:3000 oeffnen.
+  - Oder ein VPN der Schule nutzen, falls vorhanden.
+  - NICHT ueber eine Portfreigabe im Router ins Internet stellen.
+Ausfuehrlich: programm\docs\windows-autostart-und-netzwerk.md
+
+
+6. ALLTAG
+---------
+
+Einschalten:   Knopf druecken, fertig.
+Ausschalten:   normal herunterfahren (Start > Ein/Aus > Herunterfahren).
+               Mit Kiosk-Vollbild vorher Esc.
+Sicherung:     taeglich automatisch in daten\backups\. Zusaetzlich in der
+               Verwaltung unter "Daten" (CSV-Export, Sicherung, Archiv).
+
+Neue Version einspielen:
+  1. Den Ordner programm\ durch den neuen ersetzen. daten\ NICHT anfassen.
+  2. "1 - Einrichten (einmalig).cmd" erneut starten (installiert Pakete
+     neu und startet den Server neu).
+
+Daten aus einer aelteren Version (v1.0 bis v1.2) uebernehmen:
+  Dort lagen die Daten im Ordner "data" im Projektordner. Server stoppen
+  ("Autostart entfernen" oder Fenster schliessen) und den Inhalt von "data"
+  in den neuen Ordner "daten" kopieren.
+
+Probleme:
+  - Fernseher bleibt schwarz oder zeigt Fehler: "2 - Status ..." starten
+    und daten\logs\server.log ansehen.
+  - Server von Hand neu starten (PowerShell als Administrator):
+      Stop-ScheduledTask Projektwerk; Start-ScheduledTask Projektwerk
+  - Alles zuruecksetzen: "Autostart entfernen.cmd", dann neu einrichten.

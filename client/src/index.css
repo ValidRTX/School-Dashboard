@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@theme {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body {
+  @apply text-slate-100 antialiased;
+  /* Verwaltung und alle anderen Seiten: derselbe Nachthimmel wie der Fernseher */
+  background-color: #0a0e1a;
+  background-image:
+    radial-gradient(1000px 700px at 0% -10%, rgba(76, 201, 240, 0.16), transparent 60%),
+    radial-gradient(900px 700px at 100% 110%, rgba(167, 139, 250, 0.16), transparent 60%),
+    linear-gradient(rgba(140, 170, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 170, 255, 0.04) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+/* Verwaltung: Flächen durchscheinend und leicht bläulich statt grauschwarz */
+body .bg-slate-950 { background-color: rgba(6, 10, 24, 0.72); }
+body .bg-slate-900 { background-color: rgba(24, 32, 64, 0.62); }
+body .bg-slate-800 { background-color: rgba(70, 90, 160, 0.28); }
+body .bg-slate-700 { background-color: rgba(90, 110, 190, 0.36); }
+body .border-slate-800, body .divide-slate-800 > * + * { border-color: rgba(140, 165, 255, 0.14); }
+body .border-slate-700 { border-color: rgba(140, 165, 255, 0.24); }
+.btn-glow {
+  background-image: linear-gradient(90deg, #38bdf8, #a78bfa);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+.btn-glow:hover { box-shadow: 0 0 26px rgba(167, 139, 250, 0.55); }
+
+/* „Werkstatt bei Nacht“: tiefblauer Grund, Konstruktionsraster, zwei Farbwolken, leuchtende Akzente.
+   Nur rgba-Werte (kein color-mix), damit es auch im alten Edge auf dem Mini-PC gleich aussieht. */
+.tv[data-theme="dark"] {
+  --bg: #0b1122; --surface: rgba(148, 163, 255, 0.05); --surface-2: rgba(148, 163, 255, 0.10);
+  --line: rgba(160, 180, 255, 0.10); --line-2: rgba(160, 180, 255, 0.20);
+  --text-1: #f1f4ff; --text-2: #aab3cf; --text-3: #7f89a8;
+  --accent: #ffb547; --accent-2: #4cc9f0; --ok: #4ade80; --warn: #ffb547; --help: #ff5c6c; --wait: #8fb4ff;
+  --tint-1: rgba(255, 181, 71, 0.3); --tint-2: rgba(76, 201, 240, 0.27); --grid: rgba(140, 170, 255, 0.045);
+  --glow: 0 0 18px rgba(255, 181, 71, 0.45);
+}
+.tv[data-theme="light"] {
+  --bg: #f4f6fb; --surface: rgba(255, 255, 255, 0.75); --surface-2: rgba(255, 255, 255, 0.95);
+  --line: rgba(30, 41, 82, 0.10); --line-2: rgba(30, 41, 82, 0.20);
+  --text-1: #111827; --text-2: #4b5563; --text-3: #6b7280;
+  --accent: #c2410c; --accent-2: #0369a1; --ok: #16a34a; --warn: #b45309; --help: #dc2626; --wait: #2563eb;
+  --tint-1: rgba(251, 146, 60, 0.3); --tint-2: rgba(56, 189, 248, 0.27); --grid: rgba(30, 41, 82, 0.05);
+  --glow: 0 0 0 transparent;
+}
+/* Jahreszeiten: Akzentpaar und Farbwolken */
+.tv[data-theme="dark"][data-season="herbst"]    { --accent: #ff8f3f; --accent-2: #ff4f8b; --tint-1: rgba(255, 120, 50, 0.33); --tint-2: rgba(255, 79, 139, 0.24); --glow: 0 0 18px rgba(255, 143, 63, 0.45); }
+.tv[data-theme="dark"][data-season="winter"]    { --accent: #7dd3fc; --accent-2: #a78bfa; --tint-1: rgba(125, 211, 252, 0.27); --tint-2: rgba(167, 139, 250, 0.3); --glow: 0 0 18px rgba(125, 211, 252, 0.45); }
+.tv[data-theme="dark"][data-season="fruehling"] { --accent: #5eead4; --accent-2: #f9a8d4; --tint-1: rgba(94, 234, 212, 0.27); --tint-2: rgba(249, 168, 212, 0.27); --glow: 0 0 18px rgba(94, 234, 212, 0.45); }
+.tv[data-theme="dark"][data-season="sommer"]    { --accent: #fcd34d; --accent-2: #fb7185; --tint-1: rgba(252, 211, 77, 0.3); --tint-2: rgba(251, 113, 133, 0.27); --glow: 0 0 18px rgba(252, 211, 77, 0.45); }
+.tv[data-theme="light"][data-season="herbst"]    { --accent: #c2410c; --accent-2: #be185d; }
+.tv[data-theme="light"][data-season="winter"]    { --accent: #0369a1; --accent-2: #6d28d9; }
+.tv[data-theme="light"][data-season="fruehling"] { --accent: #0f766e; --accent-2: #be185d; }
+.tv[data-theme="light"][data-season="sommer"]    { --accent: #b45309; --accent-2: #e11d48; }
+
+/* Hintergrund: statisch (keine Animation), damit der Mini-PC nicht neu zeichnen muss */
+.tv {
+  color: var(--text-1);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1300px 900px at 6% -10%, var(--tint-1), transparent 64%),
+    radial-gradient(1200px 860px at 104% 110%, var(--tint-2), transparent 64%),
+    linear-gradient(160deg, rgba(40, 60, 140, 0.18), transparent 55%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, auto, auto, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+.glow-text {
+  background-image: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.glow { box-shadow: var(--glow); }
+.glow-svg { filter: drop-shadow(0 0 6px var(--accent)); }
+.tv[data-theme="light"] .glow-svg { filter: none; }
+/* Puls nur über opacity eines Overlays (box-shadow-Animation müsste jedes Bild neu zeichnen) */
+@keyframes help-pulse { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+.help-pulse::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 22px 2px rgba(255, 92, 108, 0.5); opacity: 0; animation: help-pulse 2.4s ease-in-out infinite; will-change: opacity; }
+@media (prefers-reduced-motion: reduce) { .help-pulse::after { animation: none; opacity: .5; will-change: auto; } }
+/* Mauszeiger nach 3 s ohne Bewegung ausblenden (Attribut setzt Tv.tsx/MausUndKiosk, ohne die Tafel neu zu rendern) */
+:root[data-maus="weg"], :root[data-maus="weg"] * { cursor: none !important; }
+
+@keyframes flap-in {
+  from { transform: perspective(1200px) rotateX(-88deg); opacity: 0; }
+  to { transform: perspective(1200px) rotateX(0); opacity: 1; }
+}
+.flap { animation: flap-in 520ms cubic-bezier(.2,.7,.2,1) backwards; transform-origin: top center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flap { animation: none; }
+}
+
+/* Heller Modus: Gruppennummer dunkel, damit sie auf 5 m lesbar bleibt */
+.tv[data-theme="light"] .grp-num { color: var(--text-1) !important; text-shadow: none !important; }
+
+/* Lebendiger Hintergrund: zwei Farbwolken ziehen langsam (nur transform, eigene Ebene) */
+.aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.aurora span { position: absolute; width: 70vw; height: 70vw; border-radius: 50%; will-change: transform; }
+.aurora span:first-child { left: -20vw; top: -35vw; background: radial-gradient(closest-side, var(--tint-1), transparent); animation: drift-a 38s ease-in-out infinite alternate; }
+.aurora span:last-child { right: -20vw; bottom: -40vw; background: radial-gradient(closest-side, var(--tint-2), transparent); animation: drift-b 46s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate3d(18vw, 12vw, 0) scale(1.15); } }
+@keyframes drift-b { to { transform: translate3d(-22vw, -10vw, 0) scale(1.2); } }
+
+/* Zeilen steigen beim Laden nacheinander auf */
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 3vh, 0); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 800ms cubic-bezier(.2,.8,.2,1) backwards; }
+/* Balken wachsen beim Laden von links */
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-grow { animation: bar-grow 1400ms cubic-bezier(.2,.8,.2,1) 300ms backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora span, .rise, .bar-grow { animation: none; }
+}
+
+/* Projektschau: Hintergrund-Animationen anhalten, solange sie läuft */
+.tv.vitrine-an .aurora span { animation-play-state: paused; }
+/* Projektschau im Sparmodus: Vorschaubild wiegt sich einmal sanft (nur transform) */
+@keyframes vitrine-wiegen {
+  0%, 100% { transform: none; }
+  25% { transform: translate3d(0, -3%, 0) rotate(-3deg) scale(1.03); }
+  50% { transform: translate3d(0, -5%, 0) scale(1.06); }
+  75% { transform: translate3d(0, -3%, 0) rotate(3deg) scale(1.03); }
+}
+.vitrine-wiegen { animation: vitrine-wiegen 12s ease-in-out both; }
+@media (prefers-reduced-motion: reduce) { .vitrine-wiegen { animation: none; } }
+
+/* Sparmodus: Browser rendert ohne Grafikkarte (siehe lib/perf.ts). Keine Dauer-Animationen, keine Filter. */
+.tv.spar .aurora span { animation: none; will-change: auto; }
+.tv.spar .help-pulse::after { animation: none; opacity: .5; will-change: auto; }
+.tv.spar .glow-svg { filter: none; }
