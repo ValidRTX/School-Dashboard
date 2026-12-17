@@ -110,7 +110,7 @@ const DEFAULT_SCHEDULE: Schedule = {
 
 export function getTvSettings(): TvSettings {
   const raw = getSetting('tv');
-  const base: TvSettings = { mode: 'scroll', scrollSpeed: 40, pauseSeconds: 8, theme: 'dark', schedule: DEFAULT_SCHEDULE, deadline: null,
+  const base: TvSettings = { mode: 'scroll', scrollSpeed: 40, pauseSeconds: 8, theme: 'geraet', schedule: DEFAULT_SCHEDULE, deadline: null,
     season: 'auto', effects: true, music: 'aus', youtube: null, volume: 40, abschluss: false, ticker: true, showcase: true, showcaseSeconds: 120 };
   try { return { ...base, ...(raw ? JSON.parse(raw) : {}) }; } catch { return base; }
 }
@@ -120,7 +120,7 @@ export function saveTvSettings(input: Partial<TvSettings>) {
   const cur = getTvSettings();
   const next: TvSettings = { ...cur };
   if (input.mode === 'scroll' || input.mode === 'pages') next.mode = input.mode;
-  if (input.theme === 'dark' || input.theme === 'light') next.theme = input.theme;
+  if (input.theme === 'geraet' || input.theme === 'dark' || input.theme === 'light') next.theme = input.theme;
   if (input.scrollSpeed !== undefined) next.scrollSpeed = Math.min(200, Math.max(5, Number(input.scrollSpeed) || cur.scrollSpeed));
   if (input.pauseSeconds !== undefined) next.pauseSeconds = Math.min(120, Math.max(1, Number(input.pauseSeconds) || cur.pauseSeconds));
   if (input.deadline !== undefined) {

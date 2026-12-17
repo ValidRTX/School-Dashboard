@@ -67,7 +67,7 @@ export default function AdminBoard({ onLogout }: { onLogout: () => void }) {
         <div className="flex rounded-lg bg-slate-800 p-1" role="group" aria-label="Ansicht auf dem Fernseher">
           {(['einzel', 'team'] as const).map((m) => (
             <button key={m} onClick={() => run('/admin/settings', 'PUT', { viewMode: m })}
-              className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm ${state.viewMode === m ? 'btn-glow bg-sky-500 font-semibold text-slate-950' : 'text-slate-300'}`}>
+              className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm ${state.viewMode === m ? 'btn-glow bg-orange-500 font-semibold text-slate-950' : 'text-slate-300'}`}>
               {m === 'team' ? <Users className="h-4 w-4" /> : <User className="h-4 w-4" />}{m === 'team' ? 'Teamansicht' : 'Einzelansicht'}
             </button>
           ))}
@@ -94,8 +94,8 @@ export default function AdminBoard({ onLogout }: { onLogout: () => void }) {
 
       <nav className="mb-6 flex gap-1 border-b border-slate-800" aria-label="Bereiche">
         {([['gruppen', 'Schüler und Gruppen', 0], ['pruefen', 'Prüfen', state.review.length + state.help.length], ['projekte', 'Projekte', 0]] as const).map(([k, label, n]) => (
-          <button key={k} onClick={() => setTab(k)} className={`-mb-px border-b-2 px-4 py-2 text-sm ${tab === k ? 'border-sky-400 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-200'}`}>
-            {label}{n > 0 && <span className="ml-2 rounded-full bg-sky-500 px-2 py-0.5 text-xs font-semibold text-slate-950">{n}</span>}
+          <button key={k} onClick={() => setTab(k)} className={`-mb-px border-b-2 px-4 py-2 text-sm ${tab === k ? 'border-orange-400 text-slate-100' : 'border-transparent text-slate-400 hover:text-slate-200'}`}>
+            {label}{n > 0 && <span className="ml-2 rounded-full bg-orange-500 px-2 py-0.5 text-xs font-semibold text-slate-950">{n}</span>}
           </button>
         ))}
       </nav>
@@ -176,7 +176,7 @@ export default function AdminBoard({ onLogout }: { onLogout: () => void }) {
 
 function DropZone({ id, className, children }: { id: string; className?: string; children: React.ReactNode }) {
   const { setNodeRef, isOver } = useDroppable({ id });
-  return <div ref={setNodeRef} data-dropzone={id} className={`${className} transition ${isOver ? 'border-sky-400 bg-sky-500/10' : ''}`}>{children}</div>;
+  return <div ref={setNodeRef} data-dropzone={id} className={`${className} transition ${isOver ? 'border-orange-400 bg-orange-500/10' : ''}`}>{children}</div>;
 }
 
 function Chip({ s, onClick }: { s: Student; onClick: () => void }) {
@@ -184,7 +184,7 @@ function Chip({ s, onClick }: { s: Student; onClick: () => void }) {
   return (
     <button ref={setNodeRef} {...listeners} {...attributes} onClick={onClick} data-student={s.anzeigename}
       style={transform ? { transform: `translate(${transform.x}px, ${transform.y}px)` } : undefined}
-      className={`touch-none rounded-full border px-3 py-1.5 text-sm ${s.isTest ? 'border-dashed border-slate-600' : 'border-slate-600'} bg-slate-800 hover:bg-slate-700 ${isDragging ? 'relative z-40 shadow-xl ring-2 ring-sky-400' : ''}`}>
+      className={`touch-none rounded-full border px-3 py-1.5 text-sm ${s.isTest ? 'border-dashed border-slate-600' : 'border-slate-600'} bg-slate-800 hover:bg-slate-700 ${isDragging ? 'relative z-40 shadow-xl ring-2 ring-orange-400' : ''}`}>
       {s.anzeigename}
     </button>
   );

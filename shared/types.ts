@@ -57,7 +57,7 @@ export interface TvSettings {
   mode: 'scroll' | 'pages';
   scrollSpeed: number; // Pixel pro Sekunde bei 1080p
   pauseSeconds: number; // Pause am Ende bzw. pro Seite
-  theme: 'dark' | 'light';
+  theme: 'geraet' | 'dark' | 'light'; // geraet = „Glut-Gerät“ wie die Kommandozentrale
   schedule: Schedule;
   deadline: string | null; // ISO-Datum, z. B. "2026-12-18T12:00"
   season: SeasonSetting;

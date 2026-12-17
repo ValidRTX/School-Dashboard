@@ -1,0 +1,135 @@
+/* „Glut-Gerät“: derselbe Look wie Lucas Kommandozentrale.
+   Fast schwarzer Grund mit glimmender Glut, Kacheln mit heller Ober- und dunkler Unterkante,
+   vertiefte Mulden für Balken, Tasten, die vorstehen, und ein bernsteinfarbenes Punktschrift-Display.
+   Nur rgba/Hex, kein color-mix (alter Edge auf dem Mini-PC). */
+
+.tv[data-theme="geraet"] {
+  --bg: #0a0a0b; --surface: rgba(255, 255, 255, 0.04); --surface-2: rgba(255, 255, 255, 0.07);
+  --line: rgba(255, 255, 255, 0.08); --line-2: rgba(255, 255, 255, 0.15);
+  --text-1: #ffffff; --text-2: #b9b9c2; --text-3: #a0a0aa;
+  --accent: #ffb03f; --accent-2: #ff6a2c; --ok: #7ff0c0; --warn: #ffc247; --help: #ff7a86; --wait: #6cc8ff;
+  --tint-1: rgba(255, 106, 44, 0.3); --tint-2: rgba(255, 160, 50, 0.24); --grid: transparent;
+  --glow: 0 0 18px rgba(255, 138, 46, 0.45);
+  --glut-1: #ffb03f; --glut-2: #ff6a2c; --on-accent: #1b0a02;
+  --kachel: linear-gradient(rgba(35, 35, 39, 0.95), rgba(26, 26, 29, 0.95));
+  --kante: inset 0 1px rgba(255, 255, 255, 0.1), inset 0 -2px rgba(0, 0, 0, 0.4);
+  --mulde: #0c0c0e; --mulde-kante: inset 0 2px 5px rgba(0, 0, 0, 0.8), 0 1px rgba(255, 255, 255, 0.08);
+  --taste: linear-gradient(#37373d, #29292e);
+  --taste-kante: inset 0 1px rgba(255, 255, 255, 0.18), 0 3px #111113, 0 5px 9px rgba(0, 0, 0, 0.53);
+  --taste-an: linear-gradient(#ffa14d, #ff6f27);
+  --taste-an-kante: inset 0 1px #ffe0b8, 0 3px #a53d0c, 0 6px 16px rgba(255, 111, 39, 0.25);
+  --r-kachel: 20px;
+  letter-spacing: -0.006em;
+  background-color: var(--bg);
+  background-image: none;
+}
+/* Jahreszeiten färben im Gerät nur die Effekte, die Glut bleibt */
+
+/* Glut: drei langsam treibende Flecken (nur transform, eigene Ebene) */
+.tv[data-theme="geraet"] .aurora span,
+.tv[data-theme="geraet"] .aurora span:first-child,
+.tv[data-theme="geraet"] .aurora span:last-child {
+  inset: auto; width: 62vmax; height: 62vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--f), 0.3), rgba(var(--f), 0.1) 52%, transparent);
+  animation: g-treiben 34s ease-in-out infinite alternate;
+}
+.tv[data-theme="geraet"] .aurora span:nth-child(1) { --f: 255, 106, 44; --zx: 22vmax; --zy: -9vmax; left: -20vmax; bottom: -32vmax; }
+.tv[data-theme="geraet"] .aurora span:nth-child(2) { --f: 255, 160, 50; --zx: -20vmax; --zy: 12vmax; right: -24vmax; top: -34vmax; width: 56vmax; height: 56vmax; animation-duration: 43s; }
+.tv[data-theme="geraet"] .aurora span:nth-child(3) { --f: 190, 50, 30; --zx: -16vmax; --zy: -12vmax; right: 4vmax; bottom: -38vmax; width: 52vmax; height: 52vmax; animation-duration: 52s; }
+.aurora span:nth-child(3) { display: none; }
+.tv[data-theme="geraet"] .aurora span:nth-child(3) { display: block; }
+@keyframes g-treiben { to { transform: translate3d(var(--zx), var(--zy), 0) scale(1.18); } }
+
+.g-funken { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.g-funken u {
+  position: absolute; left: var(--x); bottom: -10px; width: var(--g); height: var(--g); border-radius: 50%;
+  background: #ffb35c; box-shadow: 0 0 9px 1px #ff7a2e; opacity: 0;
+  animation: g-funke var(--d) var(--s) linear infinite; will-change: transform, opacity;
+}
+@keyframes g-funke { 0% { opacity: 0; transform: none; } 12% { opacity: .75; } 70% { opacity: .3; } 100% { opacity: 0; transform: translate3d(var(--w), -105vh, 0); } }
+.tv.vitrine-an .g-funken u, .tv.vitrine-an .aurora span { animation-play-state: paused; }
+.tv.spar .g-funken { display: none; }
+@media (prefers-reduced-motion: reduce) { .g-funken { display: none; } .tv[data-theme="geraet"] .aurora span { animation: none; } }
+
+/* Kacheln */
+.tv[data-theme="geraet"] .g-kachel { background: var(--kachel); box-shadow: var(--kante); border-radius: var(--r-kachel); }
+.tv[data-theme="geraet"] .g-kachel-pad { padding: 1.8vh 1.1vw; }
+
+/* Kopfzeile: Klasse glimmt, Uhr im Punktschrift-Display */
+.tv[data-theme="geraet"] header.tv-kopf { border-bottom: 0; }
+.tv[data-theme="geraet"] .glow-text { background: none; color: var(--glut-1); text-shadow: 0 0 14px rgba(255, 176, 63, 0.6); }
+.tv[data-theme="geraet"] .tv-uhr {
+  position: relative; overflow: hidden; padding: 0.5vh 1vw 0.2vh; border-radius: 14px;
+  background: #070605; color: var(--glut-1);
+  font-family: "DotGothic16", ui-monospace, monospace; font-weight: 400; letter-spacing: 0;
+  box-shadow: inset 0 0 0 4px #1d1d20, inset 0 3px 20px 6px #000, 0 1px rgba(255, 255, 255, 0.11);
+  text-shadow: 0 0 14px rgba(255, 176, 63, 0.6);
+}
+.tv[data-theme="geraet"] .tv-uhr::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 10px; pointer-events: none;
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0.07) 24%, transparent 24.3%), repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.33) 3px 4px);
+}
+.tv[data-theme="geraet"] [data-testid="deadline"] { color: var(--glut-1); }
+
+/* Zeilen der Tafel: jede Gruppe eine Kachel. Der Abstand ist ein durchsichtiger Rand,
+   damit die Zeilenhöhe (und damit das Scrollen) genau gleich bleibt. */
+.tv[data-theme="geraet"] [data-testid="tv-row"] {
+  border: 0; border-bottom: 1.2vh solid transparent; background-clip: padding-box;
+  background-image: var(--kachel); box-shadow: var(--kante); border-radius: var(--r-kachel);
+  padding: 0 1.4vw;
+}
+/* Nummernkachel als vertiefte Mulde, Gruppenfarbe als Lampe unten */
+.tv[data-theme="geraet"] [data-group-tile] {
+  border: 0 !important; background: var(--mulde) !important; box-shadow: var(--mulde-kante) !important;
+}
+.tv[data-theme="geraet"] [data-group-tile] > .g-lampe { left: 22%; right: 22%; bottom: 7%; height: 4px; border-radius: 2px; }
+
+/* Fortschrittsbalken: Mulde mit LED-Segmenten */
+.g-balken { position: relative; flex: 1; height: 1.5vh; min-height: 12px; }
+.g-balken > .g-balken-mulde { position: absolute; inset: 0; }
+.g-balken-mulde { position: relative; overflow: hidden; border-radius: 7px; background: var(--mulde); box-shadow: var(--mulde-kante); }
+.g-balken-mulde > i { position: absolute; inset: 0; transform-origin: left; }
+.g-balken-mulde::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 9px, #0c0c0e 9px 12px); }
+.g-balken-tick { position: absolute; top: -0.5vh; bottom: -0.5vh; width: 2px; border-radius: 1px; }
+
+/* Statistik: Abschnitte sind Kacheln */
+.tv[data-theme="geraet"] [data-testid="tv-stats"] > section { border-top: 0; background: var(--kachel); box-shadow: var(--kante); border-radius: var(--r-kachel); padding: 1.6vh 1vw; }
+.tv[data-theme="geraet"] [data-testid="tv-stats"] h3 { color: var(--text-2); font-weight: 500; }
+
+/* Drehregler (Klasse gesamt) */
+.g-m1 { stop-color: #5d5d66; } .g-m2 { stop-color: #2d2d32; } .g-m3 { stop-color: #141416; }
+.g-punkt { fill: #37373d; }
+.g-punkt.an { fill: var(--glut-1); filter: drop-shadow(0 0 3px var(--glut-1)); }
+.g-schatten { fill: #000; opacity: .55; } .g-rand { fill: #121214; } .g-kappe { fill: #2a2a2f; stroke: rgba(255, 255, 255, 0.11); }
+.g-zeiger { fill: var(--glut-1); transform-origin: 60px 60px; transition: transform .9s cubic-bezier(.3, 1.2, .4, 1); }
+.tv.spar .g-punkt.an { filter: none; }
+
+/* LED-Säulen (Verlauf), --v = 0..1 */
+.g-saeulen { display: flex; gap: 0.4vw; min-height: 0; flex: 1; color: var(--text-3); }
+.g-saeule { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.5vh; min-width: 0; }
+.g-saeule i { position: relative; flex: 1; width: 100%; max-width: 26px; overflow: hidden; border-radius: 7px; background: #2d2d32; }
+.g-saeule u { position: absolute; inset: 0; background: linear-gradient(#ffb03f, #ff6a2c); transform: scaleY(var(--v)); transform-origin: bottom; animation: g-wachsen .6s calc(var(--i) * 45ms) cubic-bezier(.2, .9, .3, 1) backwards; }
+.g-saeule i::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to top, transparent 0 5px, #1d1d20 5px 7px); }
+.g-saeule.jetzt i { box-shadow: 0 0 26px rgba(255, 138, 46, 0.47); }
+.g-saeule.jetzt small { color: #fff; }
+.g-saeule small { font-size: clamp(11px, 0.6vw, 24px); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@keyframes g-wachsen { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .g-saeule u { animation: none; } }
+
+/* Stundenplan: Stunden als Tasten, die laufende Stunde glüht */
+.tv[data-theme="geraet"] [data-testid="tv-timetable"] li { border: 0; background: var(--taste); box-shadow: var(--taste-kante); border-radius: 11px; }
+.tv[data-theme="geraet"] [data-testid="tv-timetable"] li[data-current] { background: var(--taste-an); box-shadow: var(--taste-an-kante); }
+.tv[data-theme="geraet"] [data-testid="tv-timetable"] li[data-current] span { color: var(--on-accent) !important; }
+
+/* Dialoge und Hinweise auf dem Fernseher */
+.tv[data-theme="geraet"] .bg-\[var\(--surface-2\)\] { background: var(--kachel); box-shadow: var(--kante); }
+.tv[data-theme="geraet"] .bg-\[var\(--surface\)\] { background: var(--kachel); box-shadow: var(--kante); border-color: transparent; }
+
+/* Unterseiten (Gruppe, Galerie, Abgabe): ruhende Glut statt treibender Flecken */
+.tv.min-h-full[data-theme="geraet"] {
+  background-image:
+    radial-gradient(60vmax 60vmax at 0 110%, rgba(255, 106, 44, 0.25), transparent),
+    radial-gradient(56vmax 56vmax at 105% -8%, rgba(255, 160, 50, 0.18), transparent);
+  background-attachment: fixed;
+}
+.tv.spar[data-theme="geraet"] .aurora span { animation: none; will-change: auto; }

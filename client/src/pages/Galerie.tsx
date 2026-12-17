@@ -14,7 +14,7 @@ export default function Galerie() {
   const groups = state?.groups ?? [];
   const withModel = groups.filter((g) => g.model);
   return (
-    <div className="tv min-h-full" data-theme={state?.tv.theme ?? 'dark'}>
+    <div className="tv min-h-full" data-theme={state?.tv.theme ?? 'geraet'}>
       <div className="mx-auto max-w-[1600px] px-4 py-6 sm:px-8">
         <Link to="/tv" className="mb-6 inline-flex items-center gap-2 text-sm text-[var(--text-2)] hover:text-[var(--text-1)]"><ArrowLeft className="size-4" />Zur Übersicht</Link>
         <div className="mb-8 flex items-baseline gap-4">

@@ -2,6 +2,7 @@ import type { GroupProgress, Submission } from '../../../../shared/types';
 import { STATUS_LABEL } from '../../../../shared/types';
 import { useNavigate } from 'react-router-dom';
 import { StatusIcon, NNBSP, EASE } from './Stats';
+import { useGeraet } from './look';
 
 export interface RowData {
   key: string;
@@ -37,6 +38,7 @@ export function GroupRow({ row, now, className = '', style }: { row: RowData; no
   const p = row.progress;
   const nav = useNavigate();
   const num = row.nummer !== null ? String(row.nummer).padStart(2, '0') : '–';
+  const geraet = useGeraet();
   return (
     <li data-testid="tv-row" style={style} onClick={row.groupId ? () => nav(`/gruppe/${row.groupId}`) : undefined}
       className={`${row.groupId ? 'cursor-pointer' : ''} grid h-[calc((100vh-14vh)/5)] grid-cols-[auto_minmax(0,1fr)] items-center gap-[1.4vw] border-b border-[var(--line)] ${className}`}>
@@ -49,7 +51,7 @@ export function GroupRow({ row, now, className = '', style }: { row: RowData; no
             <span className="grp-num absolute top-[0.5vh] left-[0.5vw] font-mono text-[clamp(13px,0.7vw,28px)]" style={{ color: row.farbe }}>{num}</span>
           </>
         ) : <span className="grp-num font-mono text-[clamp(26px,1.7vw,68px)] font-medium" style={{ color: row.farbe, textShadow: `0 0 16px ${rgba(row.farbe, 0.55)}` }}>{num}</span>}
-        <span className="absolute inset-x-0 bottom-0 h-[4px]" style={{ background: row.farbe, boxShadow: `0 0 12px ${row.farbe}` }} />
+         <span className={`${geraet ? 'g-lampe' : 'inset-x-0 bottom-0 h-[4px]'} absolute`} style={{ background: row.farbe, boxShadow: `0 0 12px ${row.farbe}` }} />
       </div>
 
       <div className="min-w-0 overflow-x-clip">
@@ -69,7 +71,7 @@ export function GroupRow({ row, now, className = '', style }: { row: RowData; no
         {p ? (
           <>
             <div className="mt-[1.4vh] flex items-center gap-[1.2vw]">
-              <Bar p={p} farbe={row.farbe} />
+              {geraet ? <GeraetBar p={p} farbe={row.farbe} /> : <Bar p={p} farbe={row.farbe} />}
               <span className="w-[4.2ch] shrink-0 text-right font-mono text-[clamp(22px,1.3vw,52px)] tabular-nums">
                 {Math.round(p.percent)}<span className="text-[0.6em] text-[var(--text-3)]">{NNBSP}%</span>
               </span>
@@ -109,6 +111,27 @@ function Bar({ p, farbe }: { p: GroupProgress; farbe: string }) {
       {p.milestones.slice(0, -1).map((m) => (
         <span key={m.id} title={m.titel} className="absolute -top-[0.7vh] -bottom-[0.7vh] w-px"
           style={{ left: `${m.end}%`, background: m.reached ? 'var(--text-2)' : 'var(--line-2)' }} />
+      ))}
+    </div>
+  );
+}
+
+/** Balken im Look „Glut-Gerät“: vertiefte Mulde, LED-Segmente in Gruppenfarbe, Meilensteine als Lampenstriche. */
+function GeraetBar({ p, farbe }: { p: GroupProgress; farbe: string }) {
+  const tween = `transform 900ms ${EASE}`;
+  const pending = Math.min(100, p.percent + p.pendingPercent);
+  return (
+    <div className="g-balken" role="progressbar" aria-valuenow={Math.round(p.percent)} aria-valuemin={0} aria-valuemax={100}>
+      <div className="g-balken-mulde">
+        <i style={{ transform: `scaleX(${pending / 100})`, transition: tween, background: rgba(farbe, 0.3) }} />
+        <div className="bar-grow absolute inset-0 origin-left">
+          <i className="absolute inset-0 origin-left" style={{ transform: `scaleX(${p.percent / 100})`, transition: tween,
+            background: `linear-gradient(90deg, ${rgba(farbe, 0.7)}, ${farbe})`, boxShadow: `0 0 12px ${rgba(farbe, 0.6)}` }} />
+        </div>
+      </div>
+      {p.milestones.slice(0, -1).map((m) => (
+        <span key={m.id} title={m.titel} className="g-balken-tick"
+          style={{ left: `${m.end}%`, background: m.reached ? farbe : '#37373d', boxShadow: m.reached ? `0 0 6px ${farbe}` : undefined }} />
       ))}
     </div>
   );

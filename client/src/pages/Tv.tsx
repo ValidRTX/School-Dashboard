@@ -13,6 +13,7 @@ import { GroupRow, type RowData } from '../components/tv/GroupRow';
 import { useAutoScroll } from '../components/tv/useAutoScroll';
 import { EASE, FADE, Overview, type OverviewPhase } from '../components/tv/Overview';
 import { allPrepared, cellFor, preloadPreviews, prepareOverview, type OverviewItem } from '../lib/overview3d';
+import { GeraetCtx, FUNKEN } from '../components/tv/look';
 import { ClassSummary, HistoryChart, MilestoneCounts, TodayCounts } from '../components/tv/Stats';
 
 const PER_PAGE = 5;
@@ -181,7 +182,7 @@ export default function Tv() {
   const [, setTick] = useState(0);
   useEffect(() => { const t = setInterval(() => setTick((x) => x + 1), 30_000); return () => clearInterval(t); }, []); // Jetzt-Linie und „vor X Min“
   const now = new Date(Date.now() + offsetMs);
-  if (!state || !tv) return <div className="tv h-full" data-theme="dark" />;
+  if (!state || !tv) return <div className="tv h-full" data-theme="geraet" />;
   const left = minutesLeft(state.timetable.today, now);
   const season = tv.season === 'auto' ? seasonOf(now) : tv.season;
   const visible = tv.mode === 'pages' ? rows.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE) : loop ? [...rows, ...rows.map((r) => ({ ...r, key: `${r.key}-2` }))] : rows;
@@ -193,9 +194,13 @@ export default function Tv() {
     transition: `opacity ${FADE}ms ${EASE}, transform ${FADE}ms ${EASE}`, willChange: 'opacity, transform',
   } : undefined;
 
+  const geraet = tv.theme === 'geraet';
+  const kachel = geraet ? 'g-kachel g-kachel-pad' : '';
   return (
+    <GeraetCtx.Provider value={geraet}>
     <div className={`tv relative h-screen overflow-hidden ${perf.spar ? 'spar' : ''} ${vitrine ? 'vitrine-an' : ''}`} data-renderer={perf.renderer} data-theme={tv.theme} data-season={season}>
-      <div className="aurora" aria-hidden><span /><span /></div>
+      <div className="aurora" aria-hidden><span /><span /><span /></div>
+      {geraet && tv.effects && !perf.spar && <div className="g-funken" aria-hidden>{FUNKEN.map((s, i) => <u key={i} style={s} />)}</div>}
       <div className="relative z-10 flex h-full flex-col px-[2.8vw]" style={dashStyle} data-testid="tv-dashboard">
       {tv.effects && !perf.spar && season !== 'aus' && <SeasonEffects season={season} paused={!!vitrine} />}
       <TvHeader klasse={state.klasse} untertitel={state.schule?.untertitel} tv={tv} timetable={state.timetable} offsetMs={offsetMs} ticker={state.ticker} />
@@ -221,7 +226,7 @@ export default function Tv() {
           )}
         </div>
 
-        <TimetableColumn timetable={state.timetable} now={now} />
+        <div className={`flex min-h-0 flex-col ${kachel}`}><TimetableColumn timetable={state.timetable} now={now} /></div>
 
         <aside className="flex min-h-0 flex-col gap-[1.6vh] overflow-hidden" data-testid="tv-stats">
           <ClassSummary stats={state.stats} />
@@ -243,5 +248,6 @@ export default function Tv() {
         </div>
       )}
     </div>
+    </GeraetCtx.Provider>
   );
 }

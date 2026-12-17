@@ -107,7 +107,7 @@ export function ProjectEditor({ state, run, toast }: { state: AdminState; run: R
         <ul className="space-y-1">
           {state.projects.map((p) => (
             <li key={p.id}>
-              <button onClick={() => select(p.id)} className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm ${p.id === selId ? 'bg-sky-500/20 text-sky-200' : 'hover:bg-slate-800'}`}>
+              <button onClick={() => select(p.id)} className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm ${p.id === selId ? 'bg-orange-500/20 text-orange-200' : 'hover:bg-slate-800'}`}>
                 <span className="truncate">{p.name}</span>
                 {p.isTemplate && <span className="shrink-0 rounded bg-slate-700 px-2 py-0.5 text-xs">Vorlage</span>}
               </button>

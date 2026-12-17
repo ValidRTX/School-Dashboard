@@ -1,5 +1,6 @@
 import { Circle, CircleCheck, CircleDot, Hand, Hourglass } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useGeraet } from './look';
 
 /** Zahl zählt weich zum neuen Wert hoch. */
 function useCountUp(target: number, ms = 1400) {
@@ -40,8 +41,34 @@ export function Section({ title, children, className = '' }: { title: string; ch
   );
 }
 
-export function ProgressRing({ value }: { value: number }) {
+/** Drehregler wie in der Kommandozentrale: 25 Lampen im Kreis, Zeiger zeigt den Klassenfortschritt. */
+export function Drehregler({ value }: { value: number }) {
   const v = useCountUp(clamp01(value));
+  const ziel = clamp01(value);
+  const punkte = Array.from({ length: 25 }, (_, j) => {
+    const a = ((j * 11.25 - 225) * Math.PI) / 180;
+    return { x: 60 + 56 * Math.cos(a), y: 60 + 56 * Math.sin(a), an: (j * 100) / 24 <= v + 0.01 };
+  });
+  return (
+    <div className="flex w-[6.4vw] min-w-[112px] shrink-0 flex-col items-center">
+      <svg viewBox="0 0 120 120" className="w-full overflow-visible" aria-hidden>
+        <defs><radialGradient id="g-metall" cx=".38" cy=".25" r=".9"><stop className="g-m1" offset="0" /><stop className="g-m2" offset=".55" /><stop className="g-m3" offset="1" /></radialGradient></defs>
+        {punkte.map((p, j) => <circle key={j} className={`g-punkt ${p.an ? 'an' : ''}`} cx={p.x} cy={p.y} r="2.6" />)}
+        <circle className="g-schatten" cx="60" cy="66" r="43" />
+        <circle className="g-rand" cx="60" cy="60" r="43" />
+        <circle cx="60" cy="59" r="41" fill="url(#g-metall)" />
+        <circle className="g-kappe" cx="60" cy="59" r="31" />
+        <rect className="g-zeiger" x="57.5" y="21" width="5" height="20" rx="2.5" style={{ transform: `rotate(${ziel * 2.7 - 135}deg)` }} />
+      </svg>
+      <span className="-mt-[0.4vh] text-[clamp(24px,1.6vw,64px)] font-light tabular-nums tracking-[-0.04em]">{Math.round(v)}<span className="text-[0.5em] text-[var(--text-2)]">{NNBSP}%</span></span>
+    </div>
+  );
+}
+
+export function ProgressRing({ value }: { value: number }) {
+  const geraet = useGeraet();
+  const v = useCountUp(clamp01(value));
+  if (geraet) return <Drehregler value={value} />;
   const r = 46, c = 2 * Math.PI * r;
   return (
     <div className="relative aspect-square w-[6.4vw] min-w-[112px] shrink-0">
@@ -117,6 +144,7 @@ export function Distribution({ distribution }: { distribution: number[] }) {
 }
 
 export function MilestoneCounts({ milestones, groupCount }: { milestones: ClassStats['milestones']; groupCount: number }) {
+  const geraet = useGeraet();
   return (
     <Section title="Meilensteine erreicht">
       <ul className="flex flex-col gap-[0.6vh]">
@@ -125,7 +153,7 @@ export function MilestoneCounts({ milestones, groupCount }: { milestones: ClassS
           return (
             <li key={`${i}${m.titel}`} className={`grid grid-cols-[minmax(0,1.4fr)_1fr_3.2em] items-center gap-[0.7vw] ${T_BODY}`}>
               <span className="truncate"><span className="font-mono text-[var(--text-3)]">M{i + 1}</span> {m.titel}</span>
-              <div className="h-[3px] rounded-full bg-[var(--line-2)]">
+              <div className={geraet ? 'g-balken-mulde h-[0.9vh] min-h-2' : 'h-[3px] rounded-full bg-[var(--line-2)]'}>
                 <div className="h-full origin-left rounded-full" style={{ background: 'linear-gradient(90deg, var(--accent-2), var(--accent))', boxShadow: 'var(--glow)', transform: `scaleX(${pct / 100})`, transition: `transform ${TWEEN}` }} />
               </div>
               <span className="text-right font-mono tabular-nums text-[var(--text-2)]">{m.reached}/{groupCount}</span>
@@ -152,8 +180,25 @@ const shortDate = (d: string) => { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(d); r
 
 /** Liniendiagramm: Klassenfortschritt je Unterrichtstag. */
 export function HistoryChart({ history }: { history: ClassStats['history'] }) {
+  const geraet = useGeraet();
   if (history.length < 2) {
     return <Section title="Verlauf"><p className={`${T_BODY} text-[var(--text-3)]`}>Erscheint nach der zweiten Stunde</p></Section>;
+  }
+  if (geraet) {
+    // LED-Säulen: die letzten 10 Unterrichtstage, der neueste leuchtet
+    const last = history.slice(-10);
+    return (
+      <Section title={`Verlauf der Klasse · ${Math.round(last[last.length - 1].value)}${NNBSP}%`} className="min-h-0 flex-1">
+        <div className="g-saeulen" role="img" aria-label="Klassenfortschritt je Unterrichtstag">
+          {last.map((h, i) => (
+            <div key={h.date} className={`g-saeule ${i === last.length - 1 ? 'jetzt' : ''}`}>
+              <i><u style={{ '--v': clamp01(h.value) / 100, '--i': i } as React.CSSProperties} /></i>
+              <small>{shortDate(h.date).slice(0, 5)}</small>
+            </div>
+          ))}
+        </div>
+      </Section>
+    );
   }
   const W = 400, H = 150, L = 34, R = 30, T = 14, B = 26;
   const x = (i: number) => L + (i / (history.length - 1)) * (W - L - R);

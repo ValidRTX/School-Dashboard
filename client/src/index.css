@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
+@import "@fontsource/dotgothic16/latin-400.css";
+@import "./geraet.css";
 
 @theme {
   --font-sans: "Geist Variable", system-ui, sans-serif;
@@ -11,28 +13,34 @@
 html, body, #root { height: 100%; }
 body {
   @apply text-slate-100 antialiased;
-  /* Verwaltung und alle anderen Seiten: derselbe Nachthimmel wie der Fernseher */
-  background-color: #0a0e1a;
+  /* Verwaltung und alle anderen Seiten: Glut-Gerät wie die Kommandozentrale */
+  background-color: #0a0a0b;
   background-image:
-    radial-gradient(1000px 700px at 0% -10%, rgba(76, 201, 240, 0.16), transparent 60%),
-    radial-gradient(900px 700px at 100% 110%, rgba(167, 139, 250, 0.16), transparent 60%),
-    linear-gradient(rgba(140, 170, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(140, 170, 255, 0.04) 1px, transparent 1px);
-  background-size: auto, auto, 48px 48px, 48px 48px;
+    radial-gradient(60vmax 60vmax at 0 110%, rgba(255, 106, 44, 0.25), transparent),
+    radial-gradient(56vmax 56vmax at 105% -8%, rgba(255, 160, 50, 0.18), transparent);
   background-attachment: fixed;
+  letter-spacing: -0.006em;
 }
-/* Verwaltung: Flächen durchscheinend und leicht bläulich statt grauschwarz */
-body .bg-slate-950 { background-color: rgba(6, 10, 24, 0.72); }
-body .bg-slate-900 { background-color: rgba(24, 32, 64, 0.62); }
-body .bg-slate-800 { background-color: rgba(70, 90, 160, 0.28); }
-body .bg-slate-700 { background-color: rgba(90, 110, 190, 0.36); }
-body .border-slate-800, body .divide-slate-800 > * + * { border-color: rgba(140, 165, 255, 0.14); }
-body .border-slate-700 { border-color: rgba(140, 165, 255, 0.24); }
+/* Verwaltung: Kacheln mit heller Ober- und dunkler Unterkante, Felder als vertiefte Mulden */
+body .bg-slate-950 { background-color: rgba(10, 10, 11, 0.85); }
+body .bg-slate-900 { background-color: transparent; background-image: linear-gradient(rgba(35, 35, 39, 0.95), rgba(26, 26, 29, 0.95)); box-shadow: inset 0 1px rgba(255, 255, 255, 0.1), inset 0 -2px rgba(0, 0, 0, 0.4); }
+body .bg-slate-800 { background-color: #2d2d32; }
+body .bg-slate-700 { background-color: #37373d; }
+body .border-slate-800, body .divide-slate-800 > * + * { border-color: rgba(255, 255, 255, 0.08); }
+body .border-slate-700 { border-color: rgba(255, 255, 255, 0.12); }
+body input.bg-slate-950:not([type=checkbox]):not([type=radio]):not([type=range]), body select.bg-slate-950, body textarea.bg-slate-950,
+body input.bg-slate-900:not([type=checkbox]):not([type=radio]):not([type=range]), body select.bg-slate-900, body textarea.bg-slate-900 {
+  background-color: #0c0c0e; background-image: none; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8), 0 1px rgba(255, 255, 255, 0.08);
+}
+body input:focus, body select:focus, body textarea:focus { border-color: #ffb03f; outline: none; box-shadow: 0 0 0 3px rgba(255, 176, 63, 0.18); }
+body :focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+body input[type=checkbox], body input[type=radio], body input[type=range] { accent-color: #ff8a3d; }
 .btn-glow {
-  background-image: linear-gradient(90deg, #38bdf8, #a78bfa);
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+  background-image: linear-gradient(#ffa14d, #ff6f27); color: #1b0a02 !important; font-weight: 600;
+  box-shadow: inset 0 1px #ffe0b8, 0 3px #a53d0c, 0 6px 16px rgba(255, 111, 39, 0.25);
 }
-.btn-glow:hover { box-shadow: 0 0 26px rgba(167, 139, 250, 0.55); }
+.btn-glow:hover { box-shadow: inset 0 1px #ffe0b8, 0 3px #a53d0c, 0 8px 22px rgba(255, 111, 39, 0.4); }
+.btn-glow:active { transform: translateY(2px); box-shadow: inset 0 1px #ffe0b8, 0 1px #a53d0c, 0 3px 8px rgba(255, 111, 39, 0.25); }
 
 /* „Werkstatt bei Nacht“: tiefblauer Grund, Konstruktionsraster, zwei Farbwolken, leuchtende Akzente.
    Nur rgba-Werte (kein color-mix), damit es auch im alten Edge auf dem Mini-PC gleich aussieht. */

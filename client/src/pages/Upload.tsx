@@ -39,7 +39,7 @@ export default function Upload() {
     setLogin(l);
   };
   return (
-    <div className="tv min-h-full" data-theme="dark">
+    <div className="tv min-h-full" data-theme="geraet">
       <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
         {login ? <Checklist login={login} onLogout={() => save(null)} /> : <Picker onLogin={save} />}
       </div>

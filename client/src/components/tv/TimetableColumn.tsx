@@ -36,7 +36,7 @@ export function TimetableColumn({ timetable, now }: { timetable: Timetable; now:
   const next = timetable.nextProject;
 
   return (
-    <section className="flex min-h-0 flex-col" data-testid="tv-timetable">
+    <section className="flex min-h-0 flex-1 flex-col" data-testid="tv-timetable">
       <header className="mb-[1.6vh] flex items-baseline justify-between gap-[0.6vw]">
         <span className="text-[clamp(17px,1vw,40px)] font-medium">{title ? title.name : 'Stundenplan'}</span>
         {title && <span className="font-mono text-[clamp(13px,0.72vw,28px)] text-[var(--text-3)]">{title.date}</span>}

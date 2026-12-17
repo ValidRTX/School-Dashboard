@@ -27,7 +27,7 @@ export default function Gruppe() {
   useLive((ev) => ev.type === 'changed' && load());
   useEffect(() => { load(); }, [load]);
 
-  const theme = state?.tv.theme ?? 'dark';
+  const theme = state?.tv.theme ?? 'geraet';
   const g = state?.groups.find((x) => x.id === id);
   if (state && !g) return <Shell theme={theme}><p className="text-[var(--text-2)]">Diese Gruppe gibt es nicht.</p></Shell>;
   if (!g) return <Shell theme={theme} />;

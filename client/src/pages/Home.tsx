@@ -22,8 +22,8 @@ export default function Home() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         {items.map(({ to, titel, text, Icon }) => (
-          <Link key={to} to={to} className="rounded-2xl border border-slate-800 bg-slate-900 p-6 transition hover:border-sky-500">
-            <Icon className="mb-4 h-8 w-8 text-sky-400" />
+          <Link key={to} to={to} className="rounded-2xl border border-slate-800 bg-slate-900 p-6 transition hover:border-orange-500">
+            <Icon className="mb-4 h-8 w-8 text-orange-400" />
             <div className="text-xl font-semibold">{titel}</div>
             <div className="text-slate-400">{text}</div>
           </Link>

@@ -4,7 +4,7 @@ import { X } from 'lucide-react';
 export function Button({ children, variant = 'default', className = '', ...p }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'default' | 'primary' | 'danger' | 'ghost' }) {
   const v = {
     default: 'bg-slate-800 hover:bg-slate-700 text-slate-100',
-    primary: 'btn-glow bg-sky-500 text-slate-950 font-semibold',
+    primary: 'btn-glow bg-orange-500 text-slate-950 font-semibold',
     danger: 'bg-rose-600 hover:bg-rose-500 text-white',
     ghost: 'hover:bg-slate-800 text-slate-300',
   }[variant];
@@ -43,4 +43,4 @@ export function Confirm({ text, confirmLabel = 'Löschen', onConfirm, onCancel }
   );
 }
 
-export const inputCls = 'w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm outline-none focus:border-sky-500';
+export const inputCls = 'w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm outline-none focus:border-orange-500';

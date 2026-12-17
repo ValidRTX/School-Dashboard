@@ -117,7 +117,7 @@ function GroupFiles({ groupId, state, run }: { groupId: number; state: AdminStat
     <div className="mb-4 rounded-2xl border border-slate-800 bg-slate-900 p-4" data-testid="admin-files">
       <div className="mb-2 flex items-center">
         <h3 className="flex-1 text-sm font-semibold">Abgaben <span className="font-normal text-slate-500">· {files.length}</span></h3>
-        <a href={`/gruppe/${groupId}`} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-sm text-sky-400 hover:underline">Vitrine öffnen<ExternalLink className="h-3.5 w-3.5" /></a>
+        <a href={`/gruppe/${groupId}`} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-sm text-orange-400 hover:underline">Vitrine öffnen<ExternalLink className="h-3.5 w-3.5" /></a>
       </div>
       {files.length === 0 && <p className="text-sm text-slate-500">Noch keine Dateien.</p>}
       <ul className="divide-y divide-slate-800">

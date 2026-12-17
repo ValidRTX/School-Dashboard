@@ -58,7 +58,7 @@ export function TvSettingsDialog({ tv, schule, onClose, onSave, onSaveSchool }: 
           </label>
           <label className="block">Farbschema
             <select className={`${inputCls} mt-1`} value={v.theme} onChange={(e) => setV({ ...v, theme: e.target.value as TvSettings['theme'] })}>
-              <option value="dark">Dunkel</option><option value="light">Hell</option>
+              <option value="geraet">Glut-Gerät (wie die Kommandozentrale)</option><option value="dark">Werkstatt bei Nacht (blau)</option><option value="light">Hell</option>
             </select>
           </label>
           <label className="block">Deadline des Projekts

@@ -83,7 +83,7 @@ export function DatenDialog({ onClose, toast, onState }: { onClose: () => void; 
                 {data.backups.map((b) => (
                   <li key={b.name} className="flex items-center justify-between gap-3 px-3 py-2">
                     <span className="min-w-0 truncate"><span className="font-mono text-xs">{b.name}</span> <span className="text-xs text-slate-500">· {new Date(b.time).toLocaleString('de-DE')} · {groesse(b.size)}</span></span>
-                    <a className="text-sky-400 hover:underline" href={`/api/admin/backups/${encodeURIComponent(b.name)}`} download>Herunterladen</a>
+                    <a className="text-orange-400 hover:underline" href={`/api/admin/backups/${encodeURIComponent(b.name)}`} download>Herunterladen</a>
                   </li>
                 ))}
               </ul>)}

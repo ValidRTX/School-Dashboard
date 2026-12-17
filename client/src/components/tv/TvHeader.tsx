@@ -35,7 +35,7 @@ export function TvHeader({ klasse, untertitel = 'Projekt-Dashboard', tv, timetab
   const lesson = lessonInfo(timetable.today, now);
   const dl = deadlineInfo(tv.deadline, now);
   return (
-    <header className="relative z-10 flex h-[9vh] items-center gap-[2vw] border-b border-[var(--line)]">
+    <header className="tv-kopf relative z-10 flex h-[9vh] items-center gap-[2vw] border-b border-[var(--line)]">
       <div className="flex items-baseline gap-[1vw]">
         <span className="glow-text text-[clamp(28px,1.9vw,76px)] font-semibold tracking-[-0.02em]">{klasse}</span>
         <span className="text-[clamp(17px,0.95vw,38px)] text-[var(--text-3)]">{untertitel}</span>
@@ -45,7 +45,7 @@ export function TvHeader({ klasse, untertitel = 'Projekt-Dashboard', tv, timetab
         {lesson && <span data-testid="lesson">{lesson}</span>}
         {dl && <span data-testid="deadline" className="text-[var(--accent)]">{dl}</span>}
         <span>{now.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
-        <span className="font-mono text-[clamp(26px,1.7vw,68px)] tabular-nums text-[var(--text-1)]">{now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</span>
+        <span className="tv-uhr font-mono text-[clamp(26px,1.7vw,68px)] tabular-nums text-[var(--text-1)]">{now.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</span>
       </div>
     </header>
   );

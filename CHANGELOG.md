@@ -5,6 +5,9 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Die V
 
 ## [Unreleased]
 
+### Neu
+- Look „Glut-Gerät“ (Standard): fast schwarzer Grund mit treibender Glut und Funken, Gruppen als Kacheln, Fortschritt als LED-Balken in einer Mulde, Uhr im Punktschrift-Display, Klassenfortschritt als Drehregler, Verlauf als LED-Säulen, laufende Stunde als leuchtende Taste. Verwaltung, Abgabe- und Gruppenseite im selben Stil. Der blaue Look bleibt als „Werkstatt bei Nacht“ wählbar.
+
 ## [1.0.0] - 2026-12-08
 
 Erste öffentliche Version.
